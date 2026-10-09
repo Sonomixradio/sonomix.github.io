@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Sonomix Radio — Próximamente</title>
+    <meta
+      name="description"
+      content="Próximamente podrás descargar la aplicación oficial de Sonomix Radio para Android."
+    />
+    <link rel="icon" href="/sonomix.github.io/sonomix-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/sonomix.github.io/static-site.css" />
+    <style>
+      /* Estilos propios de la página de la app */
+      .app-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 24px 18px;
+        text-align: center;
+      }
+
+      .app-icon {
+        flex-shrink: 0;
+        width: 120px;
+        height: 120px;
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        object-fit: cover;
+      }
+
+      .badge {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 7px 14px;
+        background: var(--blue);
+        color: #ffffff;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .app-header h1 {
+        font-size: clamp(1.75rem, 7vw, 3rem);
+      }
+
+      .app-header__role {
+        margin-top: 8px;
+        color: var(--red);
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .app-header__text {
+        max-width: 700px;
+        margin-top: 12px;
+        color: var(--muted-ink);
+      }
+
+      .download {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .download__note {
+        color: var(--muted-ink);
+        font-size: 0.82rem;
+      }
+
+      .app-facts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .fact {
+        padding: 18px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        text-align: center;
+      }
+
+      .fact strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--blue);
+        font-family: 'Anton', 'Archivo', sans-serif;
+        font-size: 1.2rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .fact span {
+        color: var(--muted-ink);
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .section {
+        margin-top: 18px;
+        padding: 24px 18px;
+      }
+
+      .section h2 {
+        margin-bottom: 18px;
+        font-size: 1.5rem;
+      }
+
+      .section p {
+        color: var(--muted-ink);
+      }
+
+      .section p strong {
+        color: var(--ink);
+      }
+
+      .screens {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .phone {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 230px;
+        min-height: 400px;
+        padding: 24px 20px;
+        background: linear-gradient(160deg, #23262d, #101216);
+        border: 7px solid #2f333a;
+        border-radius: 36px;
+        box-shadow: 0 18px 40px rgba(22, 24, 29, 0.25);
+        text-align: center;
+      }
+
+      .phone::before {
+        content: '';
+        position: absolute;
+        top: 12px;
+        width: 64px;
+        height: 6px;
+        background: #454a53;
+        border-radius: 999px;
+      }
+
+      .phone__logo {
+        width: 110px;
+        height: 110px;
+        margin-bottom: 20px;
+        border-radius: 999px;
+        object-fit: cover;
+      }
+
+      .phone h3 {
+        color: #ffffff;
+        font-size: 1.15rem;
+      }
+
+      .phone p {
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.85rem;
+      }
+
+      .phone__play {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 58px;
+        height: 58px;
+        margin-top: 24px;
+        background: var(--red);
+        border-radius: 999px;
+      }
+
+      .phone__play svg {
+        width: 22px;
+        height: 22px;
+        color: #ffffff;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .feature {
+        padding: 18px;
+        background: var(--alt);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+
+      .feature__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-bottom: 12px;
+        background: var(--blue-tint);
+        color: var(--blue);
+        border-radius: 999px;
+      }
+
+      .feature__icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .feature h3 {
+        margin-bottom: 8px;
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+
+      .feature p {
+        font-size: 0.9rem;
+      }
+
+      .notice {
+        margin-top: 20px;
+        padding: 22px 18px;
+        background: var(--blue-tint);
+        border: 1px solid rgba(0, 69, 124, 0.18);
+        border-radius: 18px;
+        text-align: center;
+      }
+
+      .notice strong {
+        color: var(--blue);
+        font-family: 'Anton', 'Archivo', sans-serif;
+        font-size: 1.05rem;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .notice p {
+        margin-top: 12px;
+      }
+
+      @media (min-width: 640px) {
+        .app-header {
+          flex-direction: row;
+          gap: 28px;
+          padding: 32px;
+          text-align: left;
+        }
+
+        .app-icon {
+          width: 145px;
+          height: 145px;
+        }
+
+        .download {
+          flex-direction: row;
+          align-items: center;
+          gap: 16px;
+        }
+
+        .app-facts {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 16px;
+        }
+
+        .section {
+          margin-top: 24px;
+          padding: 32px;
+        }
+
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="shell site-header__inner">
+        <a class="brand" href="/sonomix.github.io/">
+          <img src="/sonomix.github.io/sonomix-logo.png" alt="Sonomix Radio" />
+          <span>
+            <span class="brand__name">Sonomix Radio</span>
+            <em class="brand__slogan">Más allá del Silencio</em>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="/sonomix.github.io/#inicio">Inicio</a>
+          <a href="/sonomix.github.io/#mira-la-radio">Mirá la Radio</a>
+          <a href="/sonomix.github.io/#chat">Chat</a>
+          <a href="/sonomix.github.io/#programacion">Programación</a>
+          <a href="/sonomix.github.io/#podcasts">Podcasts</a>
+          <a href="/sonomix.github.io/#contacto">Contacto</a>
+        </nav>
+
+        <div class="site-actions">
+          <a class="btn btn--primary" href="/sonomix.github.io/#chat">Participá</a>
+        </div>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav shell" id="mobile-nav" aria-label="Navegación principal">
+        <a href="/sonomix.github.io/#inicio">Inicio</a>
+        <a href="/sonomix.github.io/#mira-la-radio">Mirá la Radio</a>
+        <a href="/sonomix.github.io/#chat">Chat</a>
+        <a href="/sonomix.github.io/#programacion">Programación</a>
+        <a href="/sonomix.github.io/#podcasts">Podcasts</a>
+        <a href="/sonomix.github.io/#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main class="shell page">
+      <section class="card app-header">
+        <img src="/sonomix.github.io/sonomix-logo.png" alt="Logo Sonomix Radio" class="app-icon" />
+
+        <div>
+          <span class="badge">Próximamente</span>
+          <h1>Sonomix Radio</h1>
+          <p class="app-header__role">Aplicación oficial</p>
+          <p class="app-header__text">
+            Llevá Sonomix Radio siempre con vos. Estamos desarrollando nuestra aplicación oficial para Android,
+            pensada para que puedas escuchar la radio de una forma rápida, sencilla y cómoda desde tu celular.
+          </p>
+
+          <div class="download">
+            <!-- Cuando la app esté lista, reemplazar por un enlace al archivo .apk -->
+            <span class="btn btn--disabled">
+              <svg
+                class="btn__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              Próximamente para Android
+            </span>
+            <p class="download__note">La aplicación todavía se encuentra en desarrollo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-facts">
+        <div class="fact">
+          <strong>Android</strong>
+          <span>Plataforma</span>
+        </div>
+        <div class="fact">
+          <strong>Gratis</strong>
+          <span>Precio</span>
+        </div>
+        <div class="fact">
+          <strong>24/7</strong>
+          <span>Radio online</span>
+        </div>
+        <div class="fact">
+          <strong>Oficial</strong>
+          <span>Sonomix Radio</span>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>La radio en tu celular</h2>
+
+        <div class="screens">
+          <div class="phone">
+            <img src="/sonomix.github.io/sonomix-logo.png" alt="Sonomix Radio" class="phone__logo" />
+            <h3>Sonomix Radio</h3>
+            <p>Más allá del silencio</p>
+            <div class="phone__play">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 4.5 19 12 7 19.5z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>Sobre la aplicación</h2>
+        <p>
+          La aplicación oficial de <strong>Sonomix Radio</strong> permitirá escuchar nuestra transmisión online
+          directamente desde dispositivos Android. Estamos trabajando para ofrecer una experiencia simple,
+          moderna y especialmente diseñada para acompañarte donde estés.
+        </p>
+      </section>
+
+      <section class="card section">
+        <h2>Características</h2>
+
+        <div class="features">
+          <article class="feature">
+            <span class="feature__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h3z" />
+                <path d="M3 19a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1H3z" />
+              </svg>
+            </span>
+            <h3>Radio en vivo</h3>
+            <p>Escuchá Sonomix Radio en directo desde cualquier lugar con conexión a Internet.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="6" y="2" width="12" height="20" rx="2" />
+                <path d="M12 18h.01" />
+              </svg>
+            </span>
+            <h3>Diseñada para celulares</h3>
+            <p>Una interfaz sencilla y optimizada especialmente para dispositivos Android.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+            </span>
+            <h3>Música y programación</h3>
+            <p>Accedé a nuestra programación, programas especiales y selección musical durante las 24 horas.</p>
+          </article>
+
+          <article class="feature">
+            <span class="feature__icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M11 5 6 9H2v6h4l5 4z" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+            </span>
+            <h3>Reproducción continua</h3>
+            <p>Pensada para seguir escuchando la radio cómodamente mientras utilizás tu teléfono.</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <strong>La aplicación todavía no está disponible.</strong>
+          <p>
+            Estamos trabajando en los últimos detalles. Cuando esté terminada, el botón de descarga aparecerá
+            habilitado en esta misma página.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__grid">
+        <div>
+          <div class="site-footer__brand">
+            <img src="/sonomix.github.io/sonomix-logo.png" alt="Sonomix Radio" />
+            <div>
+              <p class="site-footer__name">Sonomix Radio</p>
+              <p class="site-footer__slogan">Más allá del Silencio</p>
+            </div>
+          </div>
+          <p class="muted" style="margin-top: 14px">
+            Radio online transmitiendo las 24 horas desde Argentina.
+          </p>
+        </div>
+
+        <div>
+          <p class="site-footer__title">Secciones</p>
+          <ul>
+            <li><a href="/sonomix.github.io/#inicio">Inicio</a></li>
+            <li><a href="/sonomix.github.io/#mira-la-radio">Mirá la Radio</a></li>
+            <li><a href="/sonomix.github.io/#chat">Chat</a></li>
+            <li><a href="/sonomix.github.io/#programacion">Programación</a></li>
+            <li><a href="/sonomix.github.io/#podcasts">Podcasts</a></li>
+            <li><a href="/sonomix.github.io/#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="site-footer__title">Contacto</p>
+          <ul class="site-footer__social">
+            <li><a href="/cdn-cgi/l/email-protection#0e7d6160616367767c6f6a67614e69636f6762206d6163"><span class="__cf_email__" data-cfemail="1d6e7273727074656f7c7974725d7a707c7471337e7270">sonomixradio@gmail.com</span></a></li>
+            <li>
+              <a href="https://wa.me/5493417124316" target="_blank" rel="noreferrer">WhatsApp +54 9 341 712 4316</a>
+            </li>
+            <li><a href="https://www.facebook.com/sonomixradio" target="_blank" rel="noreferrer">Facebook</a></li>
+            <li><a href="https://www.instagram.com/sonomixradio" target="_blank" rel="noreferrer">Instagram</a></li>
+            <li><a href="https://x.com/sonomixradio" target="_blank" rel="noreferrer">X</a></li>
+            <li><a href="https://www.tiktok.com/@sonomixradio" target="_blank" rel="noreferrer">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p class="shell">© <span id="year">2026</span> Sonomix Radio · sonomixradio.com.ar · Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Reproductor inferior compartido con la página principal -->
+    <div class="player">
+      <div class="player__inner">
+        <button type="button" class="player__disc" id="player-disc" aria-label="Escuchar Sonomix Radio en vivo">
+          <img src="/sonomix.github.io/sonomix-logo.png" alt="" />
+        </button>
+
+        <div class="player__controls">
+          <button type="button" class="player__btn player__btn--play" id="player-play" aria-label="Reproducir la radio">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 4.5 19 12 7 19.5z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="player__btn player__btn--pause"
+            id="player-pause"
+            aria-label="Pausar la radio"
+            disabled
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6.5" y="4.5" width="4" height="15" rx="1" />
+              <rect x="13.5" y="4.5" width="4" height="15" rx="1" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="player__meta">
+          <p class="player__eyebrow"><span class="player__dot"></span> Al aire</p>
+          <p class="player__title" id="player-title">Sonomix Radio</p>
+          <p class="player__artist" id="player-artist">Más allá del silencio</p>
+        </div>
+
+        <a class="player__grilla" href="/sonomix.github.io/#programacion">Ver grilla</a>
+      </div>
+      <p class="player__error" id="player-error" role="status" hidden></p>
+    </div>
+
+    <audio id="radio-audio" src="https://s2.servicioderadio.com/8664/stream" preload="none"></audio>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      var navToggle = document.getElementById('nav-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      navToggle.addEventListener('click', function () {
+        var open = mobileNav.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      // Reproductor: mismo stream y metadatos que la página principal.
+      var audio = document.getElementById('radio-audio');
+      var disc = document.getElementById('player-disc');
+      var playBtn = document.getElementById('player-play');
+      var pauseBtn = document.getElementById('player-pause');
+      var titleEl = document.getElementById('player-title');
+      var artistEl = document.getElementById('player-artist');
+      var errorEl = document.getElementById('player-error');
+
+      function setPlayingUi(playing) {
+        disc.classList.toggle('is-playing', playing);
+        playBtn.disabled = playing;
+        pauseBtn.disabled = !playing;
+      }
+
+      function play() {
+        errorEl.hidden = true;
+        playBtn.disabled = true;
+        audio.load();
+        var promise = audio.play();
+        if (promise && promise.catch) {
+          promise.catch(function () {
+            setPlayingUi(false);
+            errorEl.textContent = 'No pudimos iniciar la transmisión. Revisá tu conexión e intentá de nuevo.';
+            errorEl.hidden = false;
+          });
+        }
+      }
+
+      function pause() {
+        audio.pause();
+        setPlayingUi(false);
+      }
+
+      playBtn.addEventListener('click', play);
+      pauseBtn.addEventListener('click', pause);
+      disc.addEventListener('click', function () {
+        if (audio.paused) {
+          play();
+        } else {
+          pause();
+        }
+      });
+
+      audio.addEventListener('playing', function () {
+        setPlayingUi(true);
+      });
+      audio.addEventListener('pause', function () {
+        setPlayingUi(false);
+      });
+      audio.addEventListener('error', function () {
+        setPlayingUi(false);
+        errorEl.textContent = 'La transmisión se cortó. Volvé a intentar en unos segundos.';
+        errorEl.hidden = false;
+      });
+
+      var API_URL = 'https://s2.servicioderadio.com/cp/get_info.php?p=8664';
+      var separators = [' - ', ' – ', ' — ', ' | '];
+
+      function updateMeta(data) {
+        var raw = data && (data.rawTitle || data.title || data.songtitle || data.yp_currently_playing);
+        if (!raw) return;
+        var artist = '';
+        var song = String(raw);
+        for (var i = 0; i < separators.length; i += 1) {
+          var index = song.indexOf(separators[i]);
+          if (index > 0) {
+            artist = song.slice(0, index).trim();
+            song = song.slice(index + separators[i].length).trim();
+            break;
+          }
+        }
+        titleEl.textContent = song;
+        artistEl.textContent = artist || 'Sonomix Radio · al aire';
+      }
+
+      function loadMeta() {
+        fetch(API_URL, { cache: 'no-store' })
+          .then(function (response) {
+            return response.ok ? response.json() : null;
+          })
+          .then(function (data) {
+            if (data) updateMeta(data);
+          })
+          .catch(function () {
+            /* Silencioso: si la API no responde se mantienen los datos previos. */
+          });
+      }
+
+      loadMeta();
+      window.setInterval(loadMeta, 15000);
+    </script>
+  </body>
+</html>
